@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz aniversário amor ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Quicksand:wght@300;400;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #ff4da6);
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* páginas */
+.page {
+  display: none;
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+  position: relative;
+  z-index: 2; /* conteúdo acima dos corações */
+  animation: fade 0.6s ease;
+}
+
+.active { display: block; }
+
+h1, h2 { font-family: 'Unbounded', sans-serif; }
+
+img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  margin: 20px 0;
+  box-shadow: 0 0 25px rgba(255,255,255,0.15);
+}
+
+button {
+  padding: 14px 22px;
+  margin: 8px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ff4da6;
+  color: white;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 💖 corações no fundo */
+.bg-heart {
+  position: fixed;
+  top: -20px;
+  color: rgba(255, 77, 166, 0.35);
+  font-size: 20px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="zeenterlude.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <h1>Feliz aniversário amor ❤️</h1>
+  <p>Estamos juntos desde os teus 17... e esta é a nossa história.</p>
+  <button onclick="start()">Começar</button>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="page">
+  <h2>Escolhe uma memória ✨</h2>
+  <button onclick="show('conhecemos')">Quando nos conhecemos</button>
+  <button onclick="show('dias')">976 dias de nós</button>
+  <button onclick="show('momentos')">Os nossos melhores momentos</button>
+  <button onclick="show('surpresa')">Surpresa</button>
+</div>
+
+<!-- MEMÓRIAS -->
+<div id="conhecemos" class="page">
+  <h2>Quando nos conhecemos</h2>
+  <img src="foto1.jpeg">
+  <p>Foi aqui que tudo começou ❤️</p>
+  <button onclick="show('menu')">Voltar</button>
+</div>
+
+<div id="dias" class="page">
+  <h2>976 dias de nós</h2>
+  <img src="foto2.jpeg">
+  <p>976 dias de amor e história juntos.</p>
+  <button onclick="show('menu')">Voltar</button>
+</div>
+
+<div id="momentos" class="page">
+  <h2>Os nossos melhores momentos</h2>
+  <img src="foto3.JPG">
+  <p>Cada momento contigo vale tudo ❤️</p>
+  <button onclick="show('menu')">Voltar</button>
+</div>
+
+<!-- SURPRESA -->
+<div id="surpresa" class="page">
+  <h2>Surpresa 🎁</h2>
+  <img src="foto4.jpeg">
+  <p>Antes de terminares… há mais uma coisa.</p>
+  <button onclick="show('carta')">Abre-me</button>
+</div>
+
+<!-- CARTA -->
+<div id="carta" class="page">
+  <h2>💌</h2>
+  <p>
+  Olá meu amor, surpresa! Nas últimas semanas pensei em mil coisas para te oferecer que tivessem significado para ti, até que me ocorreu... e se eu fizer a última coisa que ele está à espera? E se eu criar um site sem saber nada sobre código, apenas porque mostra o quanto o amo? Nas duas semanas que passaram passei horas a discutir com o chat sobre como funcionava, a tentar aprender alguma coisa sobre isto, a tentar não fazer asneiras com vírgulas, pontos, maiúsculas e minúsculas... Tudo para chegar aqui. Desta forma, depois de aprender um pouco sobre aquilo que tu gostas, posso compreender melhor o teu mundinho e admirar ainda mais a facilidade com que fazes isto tudo. Espero que gostes e que saibas que por ti estarei sempre pronta para novos desafios. Amo-te muito, feliz aniversário amor ❤️
+  </p>
+
+  <button onclick="show('final')">Continuar</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="page">
+  <h2>❤️</h2>
+  <img src="foto5.jpeg">
+
+  <p><strong>Quero continuar a viver aniversários contigo.</strong></p>
+  <p>por muitos mais juntinhos ❤️</p>
+
+  <p><strong>Amo-te mais, ok?</strong></p>
+
+  <div>
+    <button onclick="yes()">Sim</button>
+    <button id="noBtn" onclick="no()">Não</button>
+  </div>
+
+  <p id="res" style="display:none; font-size:1.3rem; margin-top:20px;"></p>
+</div>
+
+<script>
+
+/* navegação */
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* música */
+function start(){
+  document.getElementById('music').play().catch(()=>{});
+  show('menu');
+  startHearts(); // inicia chuva de corações
+}
+
+/* SIM */
+function yes(){
+  document.getElementById('res').style.display='block';
+  document.getElementById('res').innerHTML='logo vi 😌❤️';
+}
+
+/* NÃO foge */
+function no(){
+  let b=document.getElementById('noBtn');
+  b.style.position='absolute';
+  b.style.top=Math.random()*(window.innerHeight-100)+'px';
+  b.style.left=Math.random()*(window.innerWidth-100)+'px';
+}
+
+/* 💖 CORAÇÕES NO BACKGROUND */
+function startHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="bg-heart";
+    h.innerHTML="❤️";
+
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(15+Math.random()*20)+"px";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),6000);
+  },200);
+}
+
+</script>
+
+</body>
+</html>
